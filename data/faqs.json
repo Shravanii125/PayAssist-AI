@@ -1,0 +1,128 @@
+[
+  {
+    "id": "FAQ-001",
+    "category": "account_kyc",
+    "question": "What is KYC and why is it required?",
+    "answer": "KYC (Know Your Customer) is an identity check required by RBI regulations. It confirms who you are so we can prevent fraud and keep your wallet and transfer limits active. Without completed KYC, your account has lower limits and some features are restricted."
+  },
+  {
+    "id": "FAQ-002",
+    "category": "account_kyc",
+    "question": "Which documents are accepted for KYC?",
+    "answer": "You can use Aadhaar, PAN, passport, driving licence or voter ID. Aadhaar-based e-KYC with an OTP sent to your Aadhaar-linked mobile number is the fastest method. Documents must be valid, clear and show your full name."
+  },
+  {
+    "id": "FAQ-003",
+    "category": "account_kyc",
+    "question": "How long does KYC verification take?",
+    "answer": "Aadhaar OTP e-KYC is usually completed within a few minutes. Manual document review can take up to 24 to 48 hours. You will get an in-app notification once verification is complete."
+  },
+  {
+    "id": "FAQ-004",
+    "category": "account_kyc",
+    "question": "Why was my KYC rejected?",
+    "answer": "Common reasons are blurred photos, a name mismatch between documents, expired documents, or an Aadhaar number not linked to your mobile. Check the reason shown in the app, correct it and resubmit your documents."
+  },
+  {
+    "id": "FAQ-005",
+    "category": "account_kyc",
+    "question": "How do I update my mobile number or email?",
+    "answer": "Go to Profile, then Account Settings, and choose Edit contact details. You will need to verify the new number or email with an OTP. For security, a change of mobile number may restrict high-value transfers for 24 hours."
+  },
+  {
+    "id": "FAQ-006",
+    "category": "account_kyc",
+    "question": "I forgot my app PIN. How can I reset it?",
+    "answer": "On the PIN screen tap Forgot PIN, verify with an OTP sent to your registered mobile number, then set a new PIN. Never share your PIN or OTP with anyone, including PayAssist staff."
+  },
+  {
+    "id": "FAQ-007",
+    "category": "payments",
+    "question": "My money was debited but the payment failed. What should I do?",
+    "answer": "In most cases the amount is automatically refunded to your source account within 3 to 5 working days. Check the transaction status in History. If it still shows pending after 5 working days, raise a support ticket with the transaction ID."
+  },
+  {
+    "id": "FAQ-008",
+    "category": "payments",
+    "question": "How long do refunds take?",
+    "answer": "Refunds to the original payment method typically take 5 to 7 working days after the merchant approves them. Wallet refunds are usually instant. Timing can vary by bank."
+  },
+  {
+    "id": "FAQ-009",
+    "category": "payments",
+    "question": "What are the daily transaction limits?",
+    "answer": "Limits depend on your KYC status and bank. Typically UPI transfers are capped at 1 lakh per day, and wallet limits are lower for accounts without full KYC. Your exact limits are shown under Profile, then Limits."
+  },
+  {
+    "id": "FAQ-010",
+    "category": "payments",
+    "question": "How do I send money to a wrong account or UPI ID by mistake?",
+    "answer": "Contact your bank immediately and raise a ticket with the transaction ID and receiver details. We cannot reverse a transaction on our own, but we can help raise a dispute. Reversal depends on the receiver's consent."
+  },
+  {
+    "id": "FAQ-011",
+    "category": "payments",
+    "question": "Why is my UPI payment stuck in pending?",
+    "answer": "Pending usually means the bank has not confirmed the transaction yet. Wait up to 30 minutes and avoid retrying immediately to prevent double debits. If it stays pending, the amount is returned automatically within 3 to 5 working days."
+  },
+  {
+    "id": "FAQ-012",
+    "category": "payments",
+    "question": "How do I add money to my wallet?",
+    "answer": "Tap Add Money, enter the amount and pay using UPI, a debit card or net banking. The balance is usually credited instantly. If it does not appear within 30 minutes, raise a ticket."
+  },
+  {
+    "id": "FAQ-013",
+    "category": "payments",
+    "question": "Are there any charges for transactions?",
+    "answer": "UPI transfers and wallet-to-bank transfers are free up to the monthly limits shown in the app. Credit card loads and some merchant payments may carry a small fee, shown before you confirm."
+  },
+  {
+    "id": "FAQ-014",
+    "category": "loans",
+    "question": "How do I apply for a personal loan?",
+    "answer": "Open the Loans tab, choose Personal Loan, enter the amount and tenure, and complete KYC if not already done. Eligibility is checked instantly and approved loans are disbursed to your bank account, usually within 24 hours."
+  },
+  {
+    "id": "FAQ-015",
+    "category": "loans",
+    "question": "How is my EMI calculated?",
+    "answer": "EMI depends on the loan amount, interest rate and tenure. A longer tenure gives a smaller EMI but more total interest. Use the EMI calculator in the Loans tab to compare options before you apply."
+  },
+  {
+    "id": "FAQ-016",
+    "category": "loans",
+    "question": "What happens if I miss an EMI payment?",
+    "answer": "A late fee may apply and your credit score can be affected. Pay as soon as possible and keep enough balance in your linked account before the due date. If you are facing difficulty, raise a ticket to discuss options."
+  },
+  {
+    "id": "FAQ-017",
+    "category": "loans",
+    "question": "Can I prepay or foreclose my loan?",
+    "answer": "Yes. Open My Loans, select the loan and tap Prepay or Foreclose. Foreclosure charges, if any, are displayed before you confirm. A no-dues certificate is issued after full repayment."
+  },
+  {
+    "id": "FAQ-018",
+    "category": "app_technical",
+    "question": "The app keeps crashing or is not opening. What can I do?",
+    "answer": "Update the app to the latest version, restart your phone, and clear the app cache. If it persists, reinstall the app. Your data is stored securely on our servers and will not be lost."
+  },
+  {
+    "id": "FAQ-019",
+    "category": "app_technical",
+    "question": "I am not receiving my OTP.",
+    "answer": "Check that your number is correct and has network coverage, and that DND settings are not blocking messages. Wait 60 seconds before requesting a new OTP. Never share an OTP with anyone."
+  },
+  {
+    "id": "FAQ-020",
+    "category": "general",
+    "question": "Is PayAssist AI safe to use?",
+    "answer": "Yes. We use encryption, device binding and OTP or PIN verification for every payment. We will never ask for your PIN, password, OTP or full card number. Report anything suspicious immediately."
+  },
+  {
+    "id": "FAQ-021",
+    "category": "general",
+    "question": "How do I contact human support?",
+    "answer": "You can ask me to create a support ticket and our team will follow up. For urgent matters such as fraud or unauthorised transactions, tell me and I will escalate it with priority."
+  }
+]

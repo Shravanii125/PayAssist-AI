@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayAssist AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1f3d;--ink2:#1b2f57;--paper:#f5f3ee;--card:#fff;--line:#e4e0d6;--mut:#6b7385;--amber:#f2a516;--teal:#0e8f7e;--red:#d64545;--r:14px}
+*{box-sizing:border-box}html,body,#app{height:100%;margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;margin:0;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.auth{min-height:100vh;min-height:100dvh;height:100%;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:var(--ink);color:#fff;padding:56px;min-height:100%;gap:40px;display:flex;flex-direction:column;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:700;font-size:20px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--amber);display:grid;place-items:center;color:var(--ink);font-style:normal;font-weight:700}
+.hero h1{font-size:46px;line-height:1.05;max-width:480px}
+.hero p{color:#b8c2d9;max-width:420px;line-height:1.55}
+.convo{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.convo div{padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.4}
+.convo .u{align-self:flex-end;background:var(--ink2);border-bottom-right-radius:4px}
+.convo .a{background:#fff;color:var(--ink);border-bottom-left-radius:4px}
+.formside{display:grid;place-items:center;padding:32px}
+.form{width:100%;max-width:380px}
+.form h2{font-size:30px;margin-bottom:6px}.form .sub{color:var(--mut);margin:0 0 24px}
+label{display:block;font-weight:500;font-size:13px;margin:14px 0 6px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;width:100%;margin-top:22px}
+.btn:hover{background:var(--ink2)}.btn:disabled{opacity:.6;cursor:wait}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:0;font-weight:500}
+.err{background:#fdecec;color:#9b2323;padding:10px 12px;border-radius:10px;margin-top:14px;font-size:14px}
+.switch{margin-top:20px;color:var(--mut)}
+.shell{display:grid;grid-template-columns:240px 1fr;height:100%}
+.side{background:var(--ink);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.side .logo{margin:0 8px 22px}
+.nav{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;background:none;border:0;color:#b8c2d9;text-align:left;width:100%;font-weight:500}
+.nav:hover{background:var(--ink2);color:#fff}.nav.on{background:var(--ink2);color:#fff;box-shadow:inset 3px 0 0 var(--amber)}
+.me{margin-top:auto;padding:12px;border-top:1px solid var(--ink2);font-size:13px;color:#b8c2d9}
+.me b{display:block;color:#fff;font-size:14px}.me button{margin-top:8px;background:none;border:1px solid var(--ink2);color:#fff;border-radius:8px;padding:6px 10px}
+.main{overflow:auto;padding:32px 40px;height:100%}
+.main.chatv{display:flex;flex-direction:column;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.head h2{font-size:30px}.head p{margin:4px 0 0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat span{color:var(--mut);font-size:13px}.stat b{display:block;font-family:"Bricolage Grotesque";font-size:34px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.card h3{font-size:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center;cursor:pointer}
+.row:first-of-type{border-top:0}.row small{color:var(--mut);display:block}
+.row .t{min-width:0}.row .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eceff5;color:var(--ink2);white-space:nowrap}
+.pill.high,.pill.critical{background:#fdecec;color:#9b2323}.pill.medium{background:#fff3d6;color:#8a5b00}.pill.low,.pill.Open{background:#e0f4f0;color:#0a6b5e}
+.bar{margin:10px 0}.bar div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar i{display:block;height:8px;border-radius:9px;background:#eceff5}.bar i u{display:block;height:100%;border-radius:9px;background:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px}.chip:hover{border-color:var(--ink);background:var(--paper)}
+.empty{color:var(--mut);padding:18px 0}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:4px 4px 16px}
+.m{max-width:680px;padding:12px 16px;border-radius:16px;line-height:1.55;overflow-wrap:anywhere}
+.m.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m h4{margin:8px 0 2px;font-size:15px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.why{font-size:12px;color:var(--mut);margin-top:8px}
+.tk{margin-top:12px;border-left:3px solid var(--amber);padding:6px 12px;background:var(--paper);border-radius:0 8px 8px 0;font-size:14px}
+.typing span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--mut);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.4}}
+.compose{display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.compose textarea{resize:none;height:48px}.compose button{width:auto;margin:0;padding:0 22px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--mut);font-weight:500;font-size:13px}
+td,th{padding:12px 10px;border-top:1px solid var(--line)}tr.r{cursor:pointer}tr.r:hover{background:var(--paper)}
+.modal{position:fixed;inset:0;background:rgba(15,31,61,.55);display:grid;place-items:center;padding:20px}
+.modal .card{max-width:480px;width:100%}.kv{display:grid;grid-template-columns:120px 1fr;gap:8px;margin:6px 0;font-size:14px}.kv span{color:var(--mut)}
+.stats.s6{grid-template-columns:repeat(6,1fr)}.hgrid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}.conv{padding:12px;border-radius:10px;cursor:pointer;border:1px solid transparent}.conv:hover,.conv.on{background:var(--paper);border-color:var(--line)}.tbody{display:flex;flex-direction:column;gap:14px;max-height:62vh;overflow:auto}
+@media(max-width:1100px){.stats.s6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.stats.s6{grid-template-columns:1fr 1fr}.auth{grid-template-columns:1fr}.hero{display:none}.shell{grid-template-columns:1fr;grid-template-rows:1fr auto}.side{order:2;flex-direction:row;padding:6px;justify-content:space-around}.side .logo,.me{display:none}.nav{justify-content:center;width:auto;padding:10px 14px}.main{padding:20px 16px}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const API="http://127.0.0.1:8000";
+const S={token:localStorage.getItem("pa_token"),user:JSON.parse(localStorage.getItem("pa_user")||"null"),view:"dashboard",mode:"login",msgs:[],tickets:[],convos:[],stats:null,sel:null,busy:false,err:""};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=t=>esc(t).replace(/^### (.*)$/gm,"<h4>$1</h4>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const label=s=>String(s||"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+const fmt=d=>new Date(d).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const sidKey=()=>"pa_sid_"+(S.user?.user_id);
+
+async function api(path,opt={}){
+  const h={"Content-Type":"application/json"};if(S.token)h.Authorization="Bearer "+S.token;
+  let r;try{r=await fetch(API+path,{...opt,headers:h})}catch{throw new Error("Cannot reach the backend at "+API+". Start it and try again.")}
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&S.token&&!path.startsWith("/auth/login")){logout();throw new Error("Your session expired. Please sign in again.")}
+  if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Please check the details you entered.");
+  return d;
+}
+function saveAuth(d){S.token=d.access_token;S.user=d.user;localStorage.setItem("pa_token",S.token);localStorage.setItem("pa_user",JSON.stringify(S.user))}
+function logout(){localStorage.removeItem("pa_token");localStorage.removeItem("pa_user");Object.assign(S,{token:null,user:null,msgs:[],tickets:[],convos:[],stats:null,sel:null,view:"dashboard",mode:"login",err:""});render()}
+
+function render(){$("#app").innerHTML=S.token?shell():authView();bind()}
+
+function authView(){const reg=S.mode==="register";return `
+<div class="auth"><section class="hero"><div class="logo"><i>₹</i>PayAssist AI</div>
+<div><h1>Payment problems, sorted in one conversation.</h1><p style="margin-top:16px">Ask about KYC, refunds, UPI and loans. Report a problem and get a tracked ticket. Urgent fraud goes straight to the front of the queue.</p></div>
+<div class="convo"><div class="u">My money got debited but the payment failed</div><div class="a">It is usually refunded in 3 to 5 working days. If it is still pending after that, I can raise a ticket for you.</div></div></section>
+<section class="formside"><form class="form" id="authForm"><h2>${reg?"Create your account":"Welcome back"}</h2><p class="sub">${reg?"Takes less than a minute.":"Sign in to continue to your dashboard."}</p>
+${reg?`<label for="name">Full name</label><input id="name" required minlength="2" autocomplete="name">`:""}
+<label for="email">Email</label><input id="email" type="email" required autocomplete="email">
+<label for="pw">Password${reg?" (8+ characters)":""}</label><input id="pw" type="password" required ${reg?'minlength="8"':""} autocomplete="${reg?"new-password":"current-password"}">
+${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}
+<button class="btn" ${S.busy?"disabled":""}>${S.busy?"Please wait":reg?"Create account":"Sign in"}</button>
+<p class="switch">${reg?"Already registered?":"New to PayAssist?"} <button type="button" class="link" id="swap">${reg?"Sign in":"Create an account"}</button></p></form></section></div>`}
+
+function shell(){const n=(v,i,t)=>`<button class="nav ${S.view===v?"on":""}" data-v="${v}">${i} ${t}</button>`;return `
+<div class="shell"><aside class="side"><div class="logo"><i>₹</i>PayAssist AI</div>
+${n("dashboard","▦","Dashboard")}${n("chat","✦","Assistant")}${n("history","◷","History")}${n("tickets","☰","My tickets")}
+<div class="me"><b>${esc(S.user.name)}</b>${esc(S.user.email)}<br><button id="out">Sign out</button></div></aside>
+<main class="main ${S.view==="chat"?"chatv":""}" id="main">${S.view==="dashboard"?dash():S.view==="chat"?chat():S.view==="history"?hist():tix()}</main></div>`}
+
+function dash(){const st=S.stats||{},t=S.tickets,open=t.filter(x=>x.status==="Open"||x.status==="In Progress").length,urgent=t.filter(x=>["high","critical"].includes(x.priority)).length,done=t.filter(x=>["Resolved","Closed"].includes(x.status)).length;
+const cats={};t.forEach(x=>cats[x.category]=(cats[x.category]||0)+1);const mx=Math.max(1,...Object.values(cats));
+const q=["What is KYC and why do I need it?","How long do refunds take?","My payment failed but money was debited","Show all FAQs","Someone made a transaction I did not authorise"];
+return `<div class="head"><div><h2>Hello, ${esc(S.user.name.split(" ")[0])}</h2><p>Here is where your support requests stand.</p></div><button class="btn" style="width:auto;margin:0" data-v="chat">Ask the assistant</button></div>
+<div class="stats">${[["Questions asked",st.questions??0],["Answered from FAQs",st.faq_answered??0],["Tickets raised",t.length],["Tickets resolved",done]].map(([a,b])=>`<div class="card stat"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+<div class="grid2"><div class="card"><h3>Recent tickets</h3>${t.length?t.slice(0,5).map(rowT).join(""):`<div class="empty">No tickets yet. Describe a problem to the assistant and it will create one.</div>`}</div>
+<div style="display:grid;gap:18px;align-content:start"><div class="card"><h3>Tickets by category</h3>${Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div class="bar"><div><span>${label(k)}</span><b>${v}</b></div><i><u style="width:${v/mx*100}%"></u></i></div>`).join(""):`<div class="empty">Nothing to show yet.</div>`}</div>
+<div class="card"><h3>Quick questions</h3><div class="chips">${q.map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div></div></div></div>`}
+
+const rowT=x=>`<div class="row" data-t="${esc(x.ticket_id)}"><div class="t"><div>${esc(x.summary)}</div><small>${esc(x.ticket_id)} · ${fmt(x.created_at)}</small></div><span class="pill ${x.priority}">${label(x.priority)}</span></div>`;
+
+function tix(){return `<div class="head"><div><h2>My tickets</h2><p>Every request you have raised, newest first.</p></div></div><div class="card" style="overflow:auto">${S.tickets.length?`<table><tr><th>Ticket</th><th>Issue</th><th>Category</th><th>Priority</th><th>Status</th></tr>${S.tickets.map(x=>`<tr class="r" data-t="${esc(x.ticket_id)}"><td>${esc(x.ticket_id)}</td><td>${esc(x.summary)}</td><td>${label(x.category)}</td><td><span class="pill ${x.priority}">${label(x.priority)}</span></td><td><span class="pill ${x.status}">${esc(x.status)}</span></td></tr>`).join("")}</table>`:`<div class="empty">You have no tickets. Ask the assistant about a problem to create one.</div>`}</div>`}
+
+function msgHtml(m){if(m.role==="user")return `<div class="m user">${esc(m.content)}</div>`;
+const b=[];if(m.route)b.push(`<span class="pill ${m.route==="escalation"?"high":""}">${label(m.route)} agent</span>`);
+(m.kb_sources||[]).slice(0,3).forEach(s=>b.push(`<span class="pill" title="${esc(s.question)}">${esc(s.id)}</span>`));
+return `<div class="m bot">${md(m.content)}${b.length?`<div class="meta">${b.join("")}</div>`:""}${m.reasoning?`<div class="why">${esc(m.reasoning)}</div>`:""}</div>`}
+
+function chat(){return `<div class="head" style="margin-bottom:12px"><div><h2>Assistant</h2><p>Ask a question, report a problem, or flag something urgent.</p></div><button class="chip" id="new">New conversation</button></div>
+<div class="msgs" id="msgs">${S.msgs.length?S.msgs.map(msgHtml).join(""):`<div class="empty">Try: "How long do refunds take?" or "Show all FAQs".<br>Never share your PIN, password or OTP here.</div>`}${S.busy?`<div class="m bot typing"><span></span><span></span><span></span></div>`:""}</div>
+<form class="compose" id="cf"><textarea id="ci" placeholder="Type your message" maxlength="4000" aria-label="Message"></textarea><button class="btn" ${S.busy?"disabled":""}>Send</button></form>`}
+
+function hist(){const s=S.stats||{},c=S.sel,pl=n=>n===1?"":"s";
+const cards=[["Conversations",s.conversations],["Questions asked",s.questions],["Answered from FAQs",s.faq_answered],["Tickets raised",s.tickets_raised],["Escalated",s.escalated],["Tickets resolved",s.tickets_resolved]];
+const sum=s.questions?`You asked ${s.questions} question${pl(s.questions)}. ${s.faq_answered||0} ${s.faq_answered===1?"was":"were"} answered straight from the FAQs, and ${s.tickets_resolved||0} of your ${s.tickets_total||0} ticket${pl(s.tickets_total)} ${s.tickets_resolved===1?"is":"are"} resolved.`:"Your past conversations will appear here.";
+return `<div class="head"><div><h2>History</h2><p>${sum}</p></div></div>
+<div class="stats s6">${cards.map(([a,b])=>`<div class="card stat"><span>${a}</span><b>${b??0}</b></div>`).join("")}</div>
+<div class="hgrid"><div class="card"><h3>Conversations</h3>${S.convos.length?S.convos.map(x=>`<div class="conv ${c&&c.id===x.session_id?"on":""}" data-c="${esc(x.session_id)}"><div style="font-weight:600">${esc(x.title)}</div><small style="color:var(--mut)">${fmt(x.last_at)} · ${x.questions} question${pl(x.questions)}</small><div class="meta" style="margin-top:6px">${x.tickets?`<span class="pill Open">${x.tickets} ticket${pl(x.tickets)}</span>`:""}${x.escalations?`<span class="pill high">Escalated</span>`:""}</div></div>`).join(""):`<div class="empty">No conversations yet. Start one from the Assistant.</div>`}</div>
+<div class="card">${c?`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap"><h3 style="margin:0">${esc(c.title)}</h3><div style="display:flex;gap:8px"><button class="chip" data-cont="1">Continue this chat</button><button class="chip" data-del="1">Delete</button></div></div><div class="tbody">${c.messages.map(msgHtml).join("")}</div>`:`<div class="empty">Select a conversation to read it.</div>`}</div></div>`}
+
+async function loadStats(){try{S.stats=await api("/stats");if(S.view==="dashboard"||S.view==="history")render()}catch{}}
+async function loadConvos(){try{S.convos=(await api("/conversations")).conversations;if(S.view==="history")render()}catch{}}
+async function openConvo(id){try{const d=await api("/history/"+id),x=S.convos.find(k=>k.session_id===id);
+S.sel={id,title:x?x.title:"Conversation",messages:d.messages};render()}catch(e){alert(e.message)}}
+async function deleteConvo(){if(!S.sel||!confirm("Delete this conversation? Tickets you raised are kept."))return;
+try{await api("/history/"+S.sel.id,{method:"DELETE"});if(localStorage.getItem(sidKey())===S.sel.id){localStorage.removeItem(sidKey());S.msgs=[]}S.sel=null;render();loadConvos();loadStats()}catch(e){alert(e.message)}}
+function continueConvo(){localStorage.setItem(sidKey(),S.sel.id);S.msgs=S.sel.messages;S.view="chat";render();scrollMsgs();$("#ci")?.focus()}
+
+async function send(text){text=text.trim();if(!text||S.busy)return;
+S.view="chat";S.msgs.push({role:"user",content:text});S.busy=true;render();scrollMsgs();
+try{const d=await api("/chat",{method:"POST",body:JSON.stringify({message:text,session_id:localStorage.getItem(sidKey())||null})});
+localStorage.setItem(sidKey(),d.session_id);S.msgs.push({role:"assistant",content:d.response,route:d.route,reasoning:d.reasoning,kb_sources:d.kb_sources});
+loadTickets();loadStats();loadConvos()}
+catch(e){if(S.token)S.msgs.push({role:"assistant",content:"Something went wrong: "+e.message})}
+S.busy=false;if(S.token){render();scrollMsgs();$("#ci")?.focus()}}
+const scrollMsgs=()=>{const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight};
+
+async function loadTickets(){try{S.tickets=(await api("/tickets")).tickets;if(S.view!=="chat")render()}catch{}}
+async function restoreChat(){const sid=localStorage.getItem(sidKey());if(!sid)return;
+try{const d=await api("/history/"+sid);S.msgs=d.messages;if(S.view==="chat")render()}catch{localStorage.removeItem(sidKey())}}
+
+async function showTicket(id){try{const x=await api("/tickets/"+encodeURIComponent(id));
+const el=document.createElement("div");el.className="modal";el.innerHTML=`<div class="card" role="dialog" aria-label="Ticket details"><h3>${esc(x.ticket_id)}</h3><p>${esc(x.summary)}</p>
+${[["Status",x.status],["Priority",label(x.priority)],["Category",label(x.category)],["Assigned to",x.suggested_owner],["Created",fmt(x.created_at)],["Updated",fmt(x.updated_at)]].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${esc(b)}</b></div>`).join("")}
+<button class="btn" id="cl">Close</button></div>`;document.body.appendChild(el);
+const c=()=>el.remove();el.onclick=e=>{if(e.target===el)c()};el.querySelector("#cl").onclick=c;el.querySelector("#cl").focus()}catch(e){alert(e.message)}}
+
+function bind(){
+  $("#swap")&&($("#swap").onclick=()=>{S.mode=S.mode==="login"?"register":"login";S.err="";render()});
+  $("#authForm")&&($("#authForm").onsubmit=async e=>{e.preventDefault();S.busy=true;S.err="";
+    const body={email:$("#email").value,password:$("#pw").value};if(S.mode==="register")body.name=$("#name").value;
+    try{saveAuth(await api(S.mode==="register"?"/auth/register":"/auth/login",{method:"POST",body:JSON.stringify(body)}));S.busy=false;S.view="dashboard";render();loadTickets();loadStats();restoreChat()}
+    catch(x){S.err=x.message;S.busy=false;render()}});
+  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;render();if(S.view==="chat"){scrollMsgs();$("#ci")?.focus()}else{loadTickets();loadStats();if(S.view==="history")loadConvos()}});
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>showTicket(b.dataset.t));
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>openConvo(b.dataset.c));
+  $("[data-cont]")&&($("[data-cont]").onclick=continueConvo);
+  $("[data-del]")&&($("[data-del]").onclick=deleteConvo);
+  $("#out")&&($("#out").onclick=logout);
+  $("#new")&&($("#new").onclick=()=>{localStorage.removeItem(sidKey());S.msgs=[];render()});
+  const f=$("#cf");if(f){const i=$("#ci");f.onsubmit=e=>{e.preventDefault();const v=i.value;i.value="";send(v)};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();f.requestSubmit()}}}
+}
+render();if(S.token){loadTickets();loadStats();restoreChat()}
+</script></body></html>

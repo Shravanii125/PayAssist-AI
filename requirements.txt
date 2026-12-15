@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pyjwt
+pwdlib[argon2]
+pydantic
+langgraph
+langchain-core
+langchain-groq
+langchain-openai
+chromadb
