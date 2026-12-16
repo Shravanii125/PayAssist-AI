@@ -18,7 +18,7 @@
 
 Click the thumbnail below to watch the PayAssist AI application demonstration on LinkedIn.
 
-[![Watch PayAssist AI Demo](docs/images/payassist-demo-thumbnail.webp)](https://lnkd.in/p/dKwpBtDz)
+[![Watch PayAssist AI Demo](docs/images/payassist-demo-thumbnail.png)](https://lnkd.in/p/dKwpBtDz)
 
 *The video demonstration is hosted on LinkedIn.*
 
@@ -345,7 +345,7 @@ PayAssist-AI/
 │   └── images/
 │       ├── payassist-agent-workflow.png
 │       ├── payassist-system-architecture.png
-│       └── payassist-demo-thumbnail.webp
+│       └── payassist-demo-thumbnail.png
 │
 ├── frontend/
 │   ├── src/
@@ -498,7 +498,7 @@ Ensure that the frontend API configuration points to the running backend.
 
 The project walkthrough is available on LinkedIn.
 
-[![Watch PayAssist AI Demo](docs/images/payassist-demo-thumbnail.webp)](https://lnkd.in/p/dKwpBtDz)
+[![Watch PayAssist AI Demo](docs/images/payassist-demo-thumbnail.png)](https://lnkd.in/p/dKwpBtDz)
 
 Click the image to watch the application demonstration.
 
