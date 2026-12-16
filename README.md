@@ -14,6 +14,16 @@
 
 ---
 
+## 🎥 Project Demonstration
+
+Click the thumbnail below to watch the PayAssist AI application demonstration on LinkedIn.
+
+[![Watch PayAssist AI Demo](docs/images/payassist-demo-thumbnail.webp)](https://lnkd.in/p/dKwpBtDz)
+
+*The video demonstration is hosted on LinkedIn.*
+
+---
+
 ## 1. Project Overview
 
 **PayAssist AI** is an Agentic AI-powered customer support web application designed around the digital payments domain.
@@ -212,17 +222,20 @@ PayAssist AI uses **SQLite** for local persistent data storage. Separate databas
 ### Database Operations
 
 **User Database**
+
 - User registration and user information retrieval.
 - Password hash storage.
 - Authentication support.
 
 **Chat Database**
+
 - Saving user and assistant messages.
 - Retrieving conversation history.
 - Listing previous conversations.
 - Deleting conversations.
 
 **Ticket Database**
+
 - Creating and storing tickets.
 - Retrieving ticket details.
 - Listing customer support tickets.
@@ -266,21 +279,21 @@ PayAssist AI uses **SQLite** for local persistent data storage. Separate databas
 
 The backend is developed using FastAPI and exposes REST API endpoints for authentication, chatbot interaction, conversation management, ticket management and application statistics.
 
-| Method | Endpoint | Description (Function) | Example |
-|---|---|---|---|
-| GET | `/health` | Checks backend health and availability. | `GET /health` |
-| POST | `/auth/register` | Registers a new user account. | `POST /auth/register` with name, email and password JSON |
-| POST | `/auth/login` | Authenticates a registered user. | `POST /auth/login` with email and password JSON |
-| GET | `/auth/me` | Retrieves the authenticated user's details. | `GET /auth/me` with Bearer token |
-| POST | `/chat` | Sends a customer query to the multi-agent workflow. | `POST /chat` with session ID and message |
-| GET | `/history/{session_id}` | Retrieves messages associated with a conversation session. | `GET /history/demo-001` |
-| GET | `/conversations` | Retrieves the user's conversation list. | `GET /conversations` |
-| DELETE | `/conversations/{session_id}` | Deletes a conversation. | `DELETE /conversations/demo-001` |
-| GET | `/stats` | Retrieves application statistics. | `GET /stats` |
-| GET | `/tickets` | Retrieves support tickets. | `GET /tickets` |
-| GET | `/tickets/{ticket_id}` | Retrieves the details of a particular ticket. | `GET /tickets/PAY-YYYYMMDD-XXXXXX` |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Checks backend health and availability. |
+| POST | `/auth/register` | Registers a new user account. |
+| POST | `/auth/login` | Authenticates a registered user. |
+| GET | `/auth/me` | Retrieves the authenticated user's details. |
+| POST | `/chat` | Sends a customer query to the multi-agent workflow. |
+| GET | `/history/{session_id}` | Retrieves messages associated with a conversation session. |
+| DELETE | `/history/{session_id}` | Deletes a conversation session. |
+| GET | `/conversations` | Retrieves the user's conversation list. |
+| GET | `/stats` | Retrieves application statistics. |
+| GET | `/tickets` | Retrieves support tickets. |
+| GET | `/tickets/{ticket_id}` | Retrieves the details of a particular ticket. |
 
-**API note:** These are the routes documented for the project. Verify the exact HTTP methods, request fields, authentication requirements and response schemas against the current `backend/app/main.py` before treating this table as a final API contract. Protected endpoints require the appropriate authentication.
+**API note:** Protected endpoints require the appropriate authentication token. Refer to the current `backend/app/main.py` for exact request fields, response schemas and authentication requirements.
 
 ### Interactive API Documentation
 
@@ -327,6 +340,12 @@ PayAssist-AI/
 │   ├── payassist_chats.db
 │   ├── payassist_tickets.db
 │   └── payassist_users.db
+│
+├── docs/
+│   └── images/
+│       ├── payassist-agent-workflow.png
+│       ├── payassist-system-architecture.png
+│       └── payassist-demo-thumbnail.webp
 │
 ├── frontend/
 │   ├── src/
@@ -475,29 +494,24 @@ Ensure that the frontend API configuration points to the running backend.
 
 ## 13. Application Demonstration
 
-### Project Video
+### LinkedIn Video Demonstration
 
-**Video demonstration: Coming soon.**
+The project walkthrough is available on LinkedIn.
 
-After recording the final walkthrough, add a thumbnail image at `docs/images/video-thumbnail.png` and replace the placeholder below with the YouTube or other video URL:
+[![Watch PayAssist AI Demo](docs/images/payassist-demo-thumbnail.webp)](https://lnkd.in/p/dKwpBtDz)
 
-```markdown
-[![PayAssist AI Demo](docs/images/video-thumbnail.png)](YOUR_VIDEO_URL)
-```
+Click the image to watch the application demonstration.
 
-The final demonstration will cover:
+The demonstration covers:
 
 - User registration and login.
-- Application dashboard.
+- Application interface.
 - AI-powered customer support.
 - Knowledge Base Agent.
 - Ticket generation.
 - Escalation handling.
 - Chitchat functionality.
-- Ticket management.
-- Conversation history.
-
-*The video thumbnail and video link will be added after recording the final demonstration.*
+- Ticket management and conversation history.
 
 ### Sample Queries
 
@@ -537,6 +551,7 @@ The following are realistic improvements that can extend the project:
 | Developed By | Shravani Kadam |
 | GitHub Repository | [PayAssist AI](https://github.com/Shravanii125/PayAssist-AI) |
 | GitHub Profile | [@Shravanii125](https://github.com/Shravanii125) |
+| Project Demonstration | [Watch on LinkedIn](https://lnkd.in/p/dKwpBtDz) |
 
 ---
 
@@ -552,6 +567,6 @@ Building this project provided an opportunity to understand how AI frameworks, l
 
 ---
 
-## License
+## 17. License
 
-License information to be added.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
